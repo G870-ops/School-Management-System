@@ -442,7 +442,7 @@ const TeacherDashboard = () => {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md">
-                Faculty Control Hub
+                Faculty Workspace
               </span>
               <span className="text-xs text-slate-400">Class: {classId}</span>
             </div>

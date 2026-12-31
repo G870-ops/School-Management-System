@@ -197,14 +197,14 @@ const AIAssistantHub = () => {
             <Sparkles className="w-6 h-6 text-amber-300 animate-spin" style={{ animationDuration: '8s' }} />
           </div>
           <div>
-            <h2 className="text-xl font-bold flex items-center gap-2">
-              EduPro AI Intelligence Suite
+            <h2 className="text-lg sm:text-xl font-bold flex items-center gap-2">
+              EduPro Assistant
               <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-400 text-slate-900">
-                Active
+                Ready
               </span>
             </h2>
             <p className="text-xs text-indigo-200">
-              Role-tuned AI Assistant for School Insights, Quiz Generation, Homework Helper, Circulars & More
+              Built-in helper for academic insights, quizzes, homework explanations, notices, and reminders
             </p>
           </div>
         </div>

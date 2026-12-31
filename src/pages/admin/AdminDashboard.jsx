@@ -483,22 +483,22 @@ const updateNewUser = (field, value) => {
       <div className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 overflow-y-auto">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-5 sm:mb-8 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
-          <div className="flex items-center space-x-3">
-            <div className="p-2.5 sm:p-3 bg-indigo-100 text-indigo-600 rounded-2xl shrink-0">
-              <ShieldCheck className="w-6 h-6 sm:w-8 sm:h-8" />
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-bold text-slate-800">Admin Command Center</h1>
-                <span className="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full">
-                  System Online
-                </span>
-              </div>
-              <p className="text-xs text-slate-500">
-                School Registration with OTP, User Provisioning with Credential Dispatch, Fees, and Full Analytics
-              </p>
-            </div>
+        <div className="flex items-center gap-3">
+          <div className="p-2.5 sm:p-3 bg-indigo-100 text-indigo-600 rounded-2xl shrink-0">
+            <ShieldCheck className="w-6 h-6 sm:w-8 sm:h-8" />
           </div>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-xl sm:text-2xl font-bold text-slate-800">Admin Dashboard</h1>
+              <span className="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full">
+                Online
+              </span>
+            </div>
+            <p className="text-xs text-slate-500">
+              Manage school onboarding, user accounts, fee billing, notices, and analytics
+            </p>
+          </div>
+        </div>
 
           <div className="flex flex-wrap gap-2">
             <button

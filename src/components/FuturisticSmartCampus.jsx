@@ -234,16 +234,16 @@ const FuturisticSmartCampus = () => {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold mb-3">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Next-Gen Smart Campus Matrix</span>
+              <span>Smart Campus Insights</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              {role === 'admin' && 'Admin Executive Neural Command'}
-              {role === 'teacher' && 'Teacher AI Guidance & Intervention Suite'}
-              {role === 'student' && 'Student AI Learning Copilot & Target Simulator'}
-              {role === 'parent' && 'Parent Guardian Safe Campus Pulse'}
+              {role === 'admin' && 'Admin Campus Insights & Security'}
+              {role === 'teacher' && 'Student Intervention & Academic Guidance'}
+              {role === 'student' && 'Student Study Assistant & Goal Planner'}
+              {role === 'parent' && 'Parent Progress & Campus Overview'}
             </h1>
             <p className="mt-1 text-sm text-slate-300 max-w-xl">
-              Real-time multi-agent communication, proactive risk detection, and cryptographic account security.
+              Academic risk tracking, study support, and account security in one place.
             </p>
           </div>
 

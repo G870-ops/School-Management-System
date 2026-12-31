@@ -118,8 +118,8 @@ const Sidebar = () => {
     <nav className="space-y-1">
       {user?.role === 'admin' && (
         <>
-          {navItem('/admin/dashboard', LayoutDashboard, 'Admin Command Center', 'text-indigo-400', isMobileDrawer)}
-          {navItem('/admin/futuristic-campus', Cpu, 'AI Smart Campus Matrix', 'text-purple-400', isMobileDrawer)}
+          {navItem('/admin/dashboard', LayoutDashboard, 'Admin Dashboard', 'text-indigo-400', isMobileDrawer)}
+          {navItem('/admin/futuristic-campus', Cpu, 'Campus Insights', 'text-purple-400', isMobileDrawer)}
           {navItem('/admin/profile', UserCircle, 'My Profile & Security', 'text-sky-400', isMobileDrawer)}
         </>
       )}
@@ -135,7 +135,7 @@ const Sidebar = () => {
             navItem('/teacher/dashboard', LayoutDashboard, 'Teacher Workspace', 'text-emerald-400', isMobileDrawer)}
           {navItem('/teacher/attendance', CheckSquare, 'Attendance Manager', 'text-emerald-400', isMobileDrawer)}
           {navItem('/teacher/ai-quiz', Sparkles, 'AI Quiz Generator', 'text-amber-400', isMobileDrawer)}
-          {navItem('/teacher/futuristic-campus', Cpu, 'AI Guidance Matrix', 'text-purple-400', isMobileDrawer)}
+          {navItem('/teacher/futuristic-campus', Cpu, 'Teaching Insights', 'text-purple-400', isMobileDrawer)}
           {user?.role === 'teacher' &&
             navItem('/teacher/profile', UserCircle, 'My Profile & Security', 'text-sky-400', isMobileDrawer)}
         </>
@@ -144,7 +144,7 @@ const Sidebar = () => {
       {user?.role === 'student' && (
         <>
           {navItem('/student/dashboard', LayoutDashboard, 'Student Dashboard', 'text-sky-400', isMobileDrawer)}
-          {navItem('/student/futuristic-campus', Sparkles, 'AI Learning Copilot', 'text-amber-400', isMobileDrawer)}
+          {navItem('/student/futuristic-campus', Sparkles, 'Study Assistant', 'text-amber-400', isMobileDrawer)}
           {navItem('/student/profile', UserCircle, 'My Profile & Security', 'text-sky-400', isMobileDrawer)}
         </>
       )}
@@ -152,7 +152,7 @@ const Sidebar = () => {
       {user?.role === 'parent' && (
         <>
           {navItem('/parent/dashboard', CreditCard, 'Parent Dashboard', 'text-sky-400', isMobileDrawer)}
-          {navItem('/parent/futuristic-campus', Sparkles, 'Guardian AI Pulse', 'text-sky-400', isMobileDrawer)}
+          {navItem('/parent/futuristic-campus', Sparkles, 'Parent Insights', 'text-sky-400', isMobileDrawer)}
           {navItem('/parent/profile', UserCircle, 'My Profile & Security', 'text-purple-400', isMobileDrawer)}
         </>
       )}
