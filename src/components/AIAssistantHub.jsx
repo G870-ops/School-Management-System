@@ -210,7 +210,7 @@ const AIAssistantHub = () => {
         </div>
 
         {/* Tab Selector Pills */}
-        <div className="flex flex-wrap gap-1.5 bg-black/20 p-1.5 rounded-xl border border-white/10">
+        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 bg-black/20 p-1.5 rounded-xl border border-white/10">
           {availableTabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -218,7 +218,7 @@ const AIAssistantHub = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                className={`shrink-0 whitespace-nowrap flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                   isActive
                     ? 'bg-white text-indigo-900 shadow-sm'
                     : 'text-indigo-200 hover:text-white hover:bg-white/10'
@@ -233,10 +233,10 @@ const AIAssistantHub = () => {
       </div>
 
       {/* Main Tab Panel */}
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         {/* TAB 1: AI CHAT ASSISTANT */}
         {activeTab === 'chat' && (
-          <div className="flex flex-col h-[460px]">
+          <div className="flex flex-col h-[380px] sm:h-[460px]">
             <div className="flex-1 overflow-y-auto space-y-3 p-4 bg-slate-50/70 rounded-xl border border-slate-100 mb-4">
               {chatMessages.map((msg, i) => (
                 <div key={i} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
@@ -264,15 +264,15 @@ const AIAssistantHub = () => {
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
                 placeholder="Ask EduPro AI about curriculum, timetable, exams, doubts, or school advice..."
-                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                className="min-w-0 flex-1 px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-semibold flex items-center gap-2 transition disabled:opacity-50"
+                className="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white px-4 sm:px-5 py-2.5 rounded-xl font-semibold flex items-center gap-2 transition disabled:opacity-50"
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                <span>Ask AI</span>
+                <span className="hidden sm:inline">Ask AI</span>
               </button>
             </form>
           </div>
@@ -281,7 +281,7 @@ const AIAssistantHub = () => {
         {/* TAB 2: SCHOOL INSIGHTS */}
         {activeTab === 'insights' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="font-bold text-slate-800">Executive School Health & Trend Analysis</h3>
                 <p className="text-xs text-slate-500">

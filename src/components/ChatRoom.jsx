@@ -39,7 +39,6 @@ const ChatRoom = ({ defaultRoomId = 'school-wide-broadcast', roomId }) => {
   const [messageInput, setMessageInput] = useState('');
   const [connectionError, setConnectionError] = useState('');
   const [isSocketConnected, setIsSocketConnected] = useState(false);
-  const [isCloudSyncing, setIsCloudSyncing] = useState(false);
   const [isRetrying, setIsRetrying] = useState(false);
   const messagesEndRef = useRef(null);
 
@@ -109,7 +108,6 @@ const ChatRoom = ({ defaultRoomId = 'school-wide-broadcast', roomId }) => {
 
     const fetchHistory = async () => {
       try {
-        setIsCloudSyncing(true);
         const res = await axiosInstance.get(`/chat/messages/${encodeURIComponent(currentRoom)}`);
         if (isMounted && res.data?.success && Array.isArray(res.data.data)) {
           setMessages(res.data.data);
@@ -119,8 +117,6 @@ const ChatRoom = ({ defaultRoomId = 'school-wide-broadcast', roomId }) => {
         if (isMounted && err.response?.status === 401) {
           setConnectionError('Session expired. Please sign in again.');
         }
-      } finally {
-        if (isMounted) setIsCloudSyncing(false);
       }
     };
 
@@ -144,7 +140,9 @@ const ChatRoom = ({ defaultRoomId = 'school-wide-broadcast', roomId }) => {
               return [...prev, ...newItems];
             });
           }
-        } catch (_) {}
+        } catch {
+          // Ignore transient polling errors; next interval will retry
+        }
       }, 3500);
     }
 
@@ -256,7 +254,7 @@ const ChatRoom = ({ defaultRoomId = 'school-wide-broadcast', roomId }) => {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[520px] overflow-hidden">
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[65dvh] min-h-[380px] max-h-[540px] sm:h-[520px] overflow-hidden">
       {/* Channel Selector Header */}
       <div className="p-4 border-b border-slate-100 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center space-x-3">
@@ -377,11 +375,11 @@ const ChatRoom = ({ defaultRoomId = 'school-wide-broadcast', roomId }) => {
           value={messageInput}
           onChange={(e) => setMessageInput(e.target.value)}
           maxLength={2000}
-          className="flex-1 px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50/50"
+          className="min-w-0 flex-1 px-3.5 sm:px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50/50"
         />
         <button
           type="submit"
-          className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-semibold flex items-center justify-center gap-2 transition shadow-sm cursor-pointer"
+          className="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white px-4 sm:px-5 py-2.5 rounded-xl font-semibold flex items-center justify-center gap-2 transition shadow-sm cursor-pointer"
         >
           <Send className="w-4 h-4" />
           <span className="text-xs hidden sm:inline">Send</span>

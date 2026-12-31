@@ -259,7 +259,7 @@ const VisitorGatePass = () => {
             className="w-full text-sm outline-none text-slate-700 placeholder-slate-400"
           />
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {['all', 'Inside Campus', 'Checked Out', 'Denied'].map((s) => (
             <button
               key={s}

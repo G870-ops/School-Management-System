@@ -434,19 +434,19 @@ const TeacherDashboard = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex flex-col md:flex-row min-h-screen bg-slate-50">
       <Sidebar />
-      <div className="flex-1 p-6 lg:p-8 overflow-y-auto">
+      <div className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 overflow-y-auto">
         {/* Top Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-5 sm:mb-8 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
           <div>
-            <div className="flex items-center space-x-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md">
                 Faculty Control Hub
               </span>
               <span className="text-xs text-slate-400">Class: {classId}</span>
             </div>
-            <h1 className="text-2xl font-bold text-slate-800 mt-1">Teacher Dashboard</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-800 mt-1">Teacher Dashboard</h1>
             <p className="text-xs text-slate-500">Welcome, {user?.name}. Manage attendance, assignments, study resources, and examinations.</p>
           </div>
 
@@ -473,7 +473,7 @@ const TeacherDashboard = () => {
         <AIAssistantHub />
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3 mb-6">
+        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 border-b border-slate-200 pb-3 mb-5 sm:mb-6">
           {[
             { id: 'attendance', label: 'Attendance Register', icon: CheckCircle },
             { id: 'homework', label: 'Homework & Submissions', icon: BookOpen },
@@ -492,7 +492,7 @@ const TeacherDashboard = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
+                className={`shrink-0 whitespace-nowrap flex items-center space-x-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition ${
                   active
                     ? 'bg-indigo-600 text-white shadow-xs'
                     : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
@@ -539,7 +539,8 @@ const TeacherDashboard = () => {
             </div>
 
             <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-              <table className="w-full text-left border-collapse">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
                 <thead className="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider font-semibold">
                   <tr>
                     <th className="p-4">Roll</th>
@@ -574,7 +575,8 @@ const TeacherDashboard = () => {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+                </table>
+              </div>
             </div>
           </div>
         )}
@@ -971,7 +973,7 @@ const TeacherDashboard = () => {
                       </button>
                     </div>
 
-                    <div className="overflow-hidden border border-slate-200 rounded-xl">
+                    <div className="overflow-x-auto border border-slate-200 rounded-xl">
                       <table className="w-full text-left text-sm">
                         <thead className="bg-slate-50 text-slate-600 text-xs font-semibold">
                           <tr>

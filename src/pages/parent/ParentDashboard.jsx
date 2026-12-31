@@ -116,7 +116,7 @@ const ParentDashboard = () => {
     .reduce((acc, f) => acc + f.amount, 0);
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex flex-col md:flex-row min-h-screen bg-slate-50">
       <Sidebar />
       {upiFee && (
         <UpiPaymentModal
@@ -129,16 +129,16 @@ const ParentDashboard = () => {
           }}
         />
       )}
-      <div className="flex-1 p-6 lg:p-8 overflow-y-auto">
+      <div className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 overflow-y-auto">
         {/* Header */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center space-x-4">
-            <div className="p-3 bg-indigo-100 text-indigo-600 rounded-2xl">
-              <User className="w-8 h-8" />
+        <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs mb-5 sm:mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center space-x-3 sm:space-x-4">
+            <div className="p-2.5 sm:p-3 bg-indigo-100 text-indigo-600 rounded-2xl shrink-0">
+              <User className="w-6 h-6 sm:w-8 sm:h-8" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-bold text-slate-800">Parent Portal</h1>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-xl sm:text-2xl font-bold text-slate-800">Parent Portal</h1>
                 {children.length > 0 ? (
                   <select
                     value={selectedChildId}
@@ -178,7 +178,7 @@ const ParentDashboard = () => {
         <AIAssistantHub />
 
         {/* Tabs */}
-        <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3 mb-6">
+        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 border-b border-slate-200 pb-3 mb-5 sm:mb-6">
           {[
             { id: 'overview', label: 'Child Academic Overview', icon: BookOpen },
             { id: 'fees', label: 'Fee Statements & Payment', icon: CreditCard },
@@ -194,7 +194,7 @@ const ParentDashboard = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
+                className={`shrink-0 whitespace-nowrap flex items-center space-x-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition ${
                   active
                     ? 'bg-indigo-600 text-white shadow-xs'
                     : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
@@ -296,7 +296,8 @@ const ParentDashboard = () => {
                 <p>No fee statements published yet.</p>
               </div>
             ) : (
-              <table className="w-full text-left border-collapse">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
                 <thead className="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider font-semibold">
                   <tr>
                     <th className="p-4">Title</th>
@@ -347,7 +348,8 @@ const ParentDashboard = () => {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+                </table>
+              </div>
             )}
           </div>
         )}
@@ -365,7 +367,7 @@ const ParentDashboard = () => {
             {attendance.length === 0 ? (
               <p className="text-sm text-slate-400 py-6 text-center">No attendance records found.</p>
             ) : (
-              <div className="overflow-hidden border border-slate-200 rounded-xl">
+              <div className="overflow-x-auto border border-slate-200 rounded-xl">
                 <table className="w-full text-left text-sm">
                   <thead className="bg-slate-50 text-slate-600 text-xs uppercase font-semibold">
                     <tr>
@@ -427,7 +429,7 @@ const ParentDashboard = () => {
             {!reportCard || reportCard.results?.length === 0 ? (
               <p className="text-sm text-slate-400 py-6 text-center">No examination results published yet for this term.</p>
             ) : (
-              <div className="overflow-hidden border border-slate-200 rounded-xl">
+              <div className="overflow-x-auto border border-slate-200 rounded-xl">
                 <table className="w-full text-left text-sm">
                   <thead className="bg-slate-50 text-slate-600 text-xs uppercase font-semibold">
                     <tr>

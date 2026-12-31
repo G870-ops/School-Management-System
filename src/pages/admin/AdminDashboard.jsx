@@ -477,19 +477,19 @@ const updateNewUser = (field, value) => {
   ];
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex flex-col md:flex-row min-h-screen bg-slate-50">
       <Sidebar />
       <CommandPalette isOpen={commandPaletteOpen} onClose={setCommandPaletteOpen} commands={adminCommands} />
-      <div className="flex-1 p-6 lg:p-8 overflow-y-auto">
+      <div className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 overflow-y-auto">
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-5 sm:mb-8 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
           <div className="flex items-center space-x-3">
-            <div className="p-3 bg-indigo-100 text-indigo-600 rounded-2xl">
-              <ShieldCheck className="w-8 h-8" />
+            <div className="p-2.5 sm:p-3 bg-indigo-100 text-indigo-600 rounded-2xl shrink-0">
+              <ShieldCheck className="w-6 h-6 sm:w-8 sm:h-8" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-bold text-slate-800">Admin Command Center</h1>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-xl sm:text-2xl font-bold text-slate-800">Admin Command Center</h1>
                 <span className="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full">
                   System Online
                 </span>
@@ -539,7 +539,7 @@ const updateNewUser = (field, value) => {
         <AIAssistantHub />
 
         {/* Tabs Bar */}
-        <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3 mb-6">
+        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 border-b border-slate-200 pb-3 mb-5 sm:mb-6">
           {[
             { id: 'analytics', label: 'Dashboard Analytics', icon: ShieldCheck },
             { id: 'users', label: 'User Management (Email Auth)', icon: Users },
@@ -559,7 +559,7 @@ const updateNewUser = (field, value) => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
+                className={`shrink-0 whitespace-nowrap flex items-center space-x-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition ${
                   active
                     ? 'bg-indigo-600 text-white shadow-xs'
                     : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
@@ -874,7 +874,7 @@ const updateNewUser = (field, value) => {
                   </div>
                 </div>
 
-                <div className="overflow-hidden border border-slate-200 rounded-xl">
+                <div className="overflow-x-auto border border-slate-200 rounded-xl">
                   <table className="w-full text-left text-sm">
                     <thead className="bg-slate-50 text-slate-600 text-xs uppercase font-semibold">
                       <tr>
@@ -1166,7 +1166,7 @@ const updateNewUser = (field, value) => {
                   <span className="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded-md">{allFees.length} total</span>
                 </h3>
 
-                <div className="overflow-hidden border border-slate-200 rounded-xl">
+                <div className="overflow-x-auto border border-slate-200 rounded-xl">
                   <table className="w-full text-left text-sm">
                     <thead className="bg-slate-50 text-slate-600 text-xs uppercase font-semibold">
                       <tr>

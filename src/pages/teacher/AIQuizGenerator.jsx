@@ -96,9 +96,9 @@ const AIQuizGenerator = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex flex-col md:flex-row min-h-screen bg-slate-50">
       <Sidebar />
-      <main className="flex-1 p-8">
+      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 overflow-y-auto">
         <div className="mx-auto max-w-4xl">
           <div className="mb-6 flex items-center gap-3">
             <Brain className="h-8 w-8 text-indigo-600" />
