@@ -15,6 +15,7 @@ import {
   UserCircle,
   Menu,
   X,
+  Download,
 } from 'lucide-react';
 
 const Sidebar = () => {
@@ -23,7 +24,32 @@ const Sidebar = () => {
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('sidebar-collapsed') === 'true');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState(null);
   const profilePhotoUrl = getProfilePhotoUrl(user?.profilePhoto);
+
+  useEffect(() => {
+    const handleBeforeInstall = (event) => {
+      event.preventDefault();
+      setInstallPrompt(event);
+    };
+    const handleAppInstalled = () => setInstallPrompt(null);
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+    window.addEventListener('appinstalled', handleAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+      window.removeEventListener('appinstalled', handleAppInstalled);
+    };
+  }, []);
+
+  const handleInstallApp = async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    if (outcome === 'accepted') {
+      setInstallPrompt(null);
+    }
+  };
 
   useEffect(() => {
     setMobileOpen(false);
@@ -181,6 +207,18 @@ const Sidebar = () => {
           </div>
         </div>
       )}
+      {installPrompt && (
+        <button
+          type="button"
+          onClick={handleInstallApp}
+          title={collapsed && !isMobileDrawer ? 'Install App' : undefined}
+          aria-label="Install App"
+          className={`w-full mb-2 flex items-center ${collapsed && !isMobileDrawer ? 'justify-center' : 'space-x-3'} p-3 rounded-xl bg-indigo-600/15 text-indigo-300 hover:bg-indigo-600 hover:text-white transition font-semibold text-sm`}
+        >
+          <Download className="w-4 h-4 shrink-0" />
+          {(!collapsed || isMobileDrawer) && <span>Install App</span>}
+        </button>
+      )}
       <button
         type="button"
         onClick={handleLogout}
@@ -260,19 +298,32 @@ const Sidebar = () => {
           </div>
         </div>
 
-        <Link
-          to={getProfilePath()}
-          aria-label="Open profile"
+        <div className="flex items-center gap-2 shrink-0">
+          {installPrompt && (
+            <button
+              type="button"
+              onClick={handleInstallApp}
+              aria-label="Install App"
+              className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-500 active:scale-95 transition"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Install</span>
+            </button>
+          )}
+          <Link
+            to={getProfilePath()}
+            aria-label="Open profile"
           className="flex items-center gap-2 rounded-full p-0.5 ring-2 ring-indigo-500/40 shrink-0 active:scale-95 transition"
         >
-          {profilePhotoUrl ? (
-            <img src={profilePhotoUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
-          ) : (
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-              <span className="text-xs font-black text-white">{user?.name?.charAt(0)?.toUpperCase() || '?'}</span>
-            </div>
-          )}
-        </Link>
+            {profilePhotoUrl ? (
+              <img src={profilePhotoUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
+            ) : (
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                <span className="text-xs font-black text-white">{user?.name?.charAt(0)?.toUpperCase() || '?'}</span>
+              </div>
+            )}
+          </Link>
+        </div>
       </header>
 
       {/* Mobile Slide-Over Navigation Drawer */}
